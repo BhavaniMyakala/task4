@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product Listing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>My Online Store</h1>
+    <nav>
+      <a href="index.html">About</a> |
+      <a href="projects.html">Projects</a> |
+      <a href="contact.html">Contact</a> |
+      <a href="todo.html">To-Do List</a> |
+      <a href="products.html">Shop</a>
+      <span id="cart-count" style="margin-left:20px;">Cart (0)</span>
+    </nav>
+  </header>
+
+  <section class="filters">
+    <label>Category:</label>
+    <select id="categoryFilter">
+      <option value="all">All</option>
+      <option value="electronics">Electronics</option>
+      <option value="clothing">Clothing</option>
+      <option value="books">Books</option>
+      <option value="accessories">Accessories</option>
+      <option value="sarees">Sarees</option>
+      <option value="westerntops">Western Tops</option>
+      <option value="shorttops">Short Tops</option>
+      <option value="nightwears">Nightwears</option>
+      <option value="childrenwear">Children's Wear</option>
+      <option value="mobiles">Mobiles</option>
+    </select>
+
+    <label>Price:</label>
+    <select id="priceFilter">
+      <option value="all">All</option>
+      <option value="0-50">Under $50</option>
+      <option value="50-100">$50 - $100</option>
+      <option value="100-500">$100 - $500</option>
+    </select>
+
+    <label>Sort by:</label>
+    <select id="sortFilter">
+      <option value="default">Default</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="rating-desc">Rating</option>
+    </select>
+  </section>
+
+  <main id="productList"></main>
+
+  <footer>
+    <p>© 2025 My Online Store</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const products = [
+        {
+          id: 1,
+          name: "Wireless Headphones",
+          category: "electronics",
+          price: 99.99,
+          rating: 4.5,
+          image: "https://images.pexels.com/photos/3394655/pexels-photo-3394655.jpeg?auto=compress&cs=tinysrgb&w=250"
+        },
+        {
+          id: 2,
+          name: "T-Shirt",
+          category: "clothing",
+          price: 25.0,
+          rating: 4.0,
+          image: "https://images.pexels.com/photos/1005417/pexels-photo-1005417.jpeg?auto=compress&cs=tinysrgb&w=250"
+        },
+        {
+          id: 3,
+          name: "JavaScript Book",
+          category: "books",
+          price: 45.0,
+          rating: 4.8,
+          image: "https://images.pexels.com/photos/590493/pexels-photo-590493.jpeg?auto=compress&cs=tinysrgb&w=250"
+        },
+        {
+          id: 4,
+          name: "Smart Watch",
+          category: "electronics",
+          price: 150.0,
+          rating: 4.6,
+          image: "https://images.pexels.com/photos/19961769/pexels-photo-19961769.jpeg?auto=compress&cs=tinysrgb&w=250"
+        },
+        {
+          id: 5,
+          name: "Jeans",
+          category: "clothing",
+          price: 60.0,
+          rating: 3.9,
+          image: "https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg?auto=compress&cs=tinysrgb&w=250"
+        },
+        {
+          id: 6,
+          name: "Python Programming",
+          category: "books",
+          price: 39.99,
+          rating: 4.9,
+          image: "https://images.pexels.com/photos/160107/pexels-photo-160107.jpeg?auto=compress&cs=tinysrgb&w=250"
+        },
+        {
+          id: 7,
+          name: "Bluetooth Speaker",
+          category: "electronics",
+          price: 79.99,
+          rating: 4.3,
+          image: "https://images.pexels.com/photos/3394662/pexels-photo-3394662.jpeg?auto=compress&cs=tinysrgb&w=250"
+        },
+        {
+          id: 8,
+          name: "Leather Wallet",
+          category: "accessories",
+          price: 29.99,
+          rating: 4.2,
+          image: "https://images.pexels.com/photos/179909/pexels-photo-179909.jpeg?auto=compress&cs=tinysrgb&w=250"
+        },
+        {
+          id: 9,
+          name: "Sunglasses",
+          category: "accessories",
+          price: 49.99,
+          rating: 4.1,
+          image: "https://images.pexels.com/photos/46710/pexels-photo-46710.jpeg?auto=compress&cs=tinysrgb&w=250"
+        },
+        {
+          id: 10,
+          name: "Hoodie",
+          category: "clothing",
+          price: 70.0,
+          rating: 4.7,
+          image: "https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg?auto=compress&cs=tinysrgb&w=250"
+        },
+        {
+          id: 11,
+          name: "HP Pavilion Laptop",
+          category: "electronics",
+          price: 749.99,
+          rating: 4.5,
+          image: "https://cdn.openai.com/labs/images/5vqJjXicu1mSUVJSUGylr5-al1xUWVCSmqJbkpRnoJdeXJJYkpmsl5yfq5-Zm5ieWmxfaAuUsXL0S7F0Tw4qz8nJ8wgu9nXydwys8jDyqsryMIgvDg_KNM6vCDUKDvUydU61yDQzjw-rKHfx8XM38A0MN8vNdXTLc1QrBgAZlSlO"
+        },
+        {
+          id: 12,
+          name: "Modern Laptop",
+          category: "electronics",
+          price: 899.99,
+          rating: 4.7,
+          image: "https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg?auto=compress&cs=tinysrgb&w=250"
+        },
+        {
+          id: 13,
+          name: "Blue Smartphone",
+          category: "mobiles",
+          price: 399.99,
+          rating: 4.3,
+          image: "https://images.pexels.com/photos/5077048/pexels-photo-5077048.jpeg?auto=compress&cs=tinysrgb&w=250"
+        },
+        {
+          id: 14,
+          name: "iPhone‑Style Phone",
+          category: "mobiles",
+          price: 1099.99,
+          rating: 4.8,
+          image: "https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg?auto=compress&cs=tinysrgb&w=250"
+        },
+        {
+          id: 15,
+          name: "Silk Saree",
+          category: "sarees",
+          price: 120.0,
+          rating: 4.6,
+          image: "https://images.pexels.com/photos/6208089/pexels-photo-6208089.jpeg?auto=compress&cs=tinysrgb&w=250"
+        },
+        {
+          id: 16,
+          name: "Western Top",
+          category: "westerntops",
+          price: 35.0,
+          rating: 4.2,
+          image: "https://images.pexels.com/photos/6375391/pexels-photo-6375391.jpeg?auto=compress&cs=tinysrgb&w=250"
+        },
+        {
+          id: 17,
+          name: "Short Top",
+          category: "shorttops",
+          price: 20.0,
+          rating: 4.0,
+          image: "https://images.pexels.com/photos/8095649/pexels-photo-8095649.jpeg?auto=compress&cs=tinysrgb&w=250"
+        },
+        {
+          id: 18,
+          name: "Nightwear Set",
+          category: "nightwears",
+          price: 50.0,
+          rating: 4.4,
+          image: "https://images.pexels.com/photos/7045698/pexels-photo-7045698.jpeg?auto=compress&cs=tinysrgb&w=250"
+        },
+        {
+          id: 19,
+          name: "Children's Wear",
+          category: "childrenwear",
+          price: 25.0,
+          rating: 4.1,
+          image: "https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&w=250"
+        }
+      ];
+
+      const categoryFilter = document.getElementById("categoryFilter");
+      const priceFilter = document.getElementById("priceFilter");
+      const sortFilter = document.getElementById("sortFilter");
+      const productList = document.getElementById("productList");
+      const cartCount = document.getElementById("cart-count");
+
+      function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cartCount.textContent = "Cart (" + cart.length + ")";
+      }
+
+      function addToCart(productId) {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.push(productId);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+        alert("Product added to cart!");
+      }
+
+      function renderProducts() {
+        let filtered = [...products];
+
+        const category = categoryFilter.value;
+        const price = priceFilter.value;
+        const sort = sortFilter.value;
+
+        if (category !== "all") {
+          filtered = filtered.filter(p => p.category === category);
+        }
+
+        if (price !== "all") {
+          const [min, max] = price.split("-").map(Number);
+          filtered = filtered.filter(p => p.price >= min && p.price <= max);
+        }
+
+        if (sort === "price-asc") {
+          filtered.sort((a, b) => a.price - b.price);
+        } else if (sort === "price-desc") {
+          filtered.sort((a, b) => b.price - a.price);
+        } else if (sort === "rating-desc") {
+          filtered.sort((a, b) => b.rating - a.rating);
+        }
+
+        productList.innerHTML = "";
+        filtered.forEach(product => {
+          const card = document.createElement("div");
+          card.className = "product-card";
+          card.innerHTML = `
+            <img src="${product.image}" alt="${product.name}" />
+            <h3>${product.name}</h3>
+            <p>Category: ${product.category}</p>
+            <p>Price: $${product.price.toFixed(2)}</p>
+            <p>Rating: ${product.rating}</p>
+            <button data-id="${product.id}">Add to Cart</button>
+          `;
+          productList.appendChild(card);
+        });
+
+        document.querySelectorAll("button[data-id]").forEach(button => {
+          button.addEventListener("click", () => {
+            const id = parseInt(button.getAttribute("data-id"));
+            addToCart(id);
+          });
+        });
+      }
+
+      categoryFilter.addEventListener("change", renderProducts);
+      priceFilter.addEventListener("change", renderProducts);
+      sortFilter.addEventListener("change", renderProducts);
+
+      updateCartCount();
+      renderProducts();
+    });
+  </script>
+</body>
+</html>
